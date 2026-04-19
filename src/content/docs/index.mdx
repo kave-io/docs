@@ -1,40 +1,85 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Kave documentation
+description: Local-first control plane for AI agents — CLI, SDKs, API, and self-hosting docs.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
-  image:
-    file: ../../assets/houston.webp
+  tagline: Local-first control plane for AI agents.
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Get started
+      link: /get-started/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
+    - text: GitHub
+      link: https://github.com/kave-io/kave
       icon: external
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkCard, LinkButton } from "@astrojs/starlight/components";
 
-## Next steps
+<CardGrid>
+  <LinkCard
+    title="Get started"
+    description="Install Kave and explore in five minutes."
+    href="/get-started/"
+  />
+  <LinkCard
+    title="Core concepts"
+    description="Understand traces, policies, connectors, and more."
+    href="/concepts/"
+  />
+  <LinkCard
+    title="Guides & tutorials"
+    description="Ship agents, rotate credentials, debug policies, self-host."
+    href="/guides/"
+  />
+  <LinkCard
+    title="CLI reference"
+    description="Every command, flag, and exit code."
+    href="/cli/"
+  />
+  <LinkCard
+    title="Configuration"
+    description="Kave YAML schema, layering, hot-reload, secrets."
+    href="/config/"
+  />
+  <LinkCard
+    title="HTTP API"
+    description="Programmatic agent, policy, and credential management."
+    href="/api/"
+  />
+  <LinkCard
+    title="SDKs"
+    description="Client libraries for Go, TypeScript, and Python."
+    href="/sdks/"
+  />
+  <LinkCard
+    title="Connectors"
+    description="LLMs, frameworks, protocols, and tools."
+    href="/connectors/"
+  />
+  <LinkCard
+    title="Operations & self-hosting"
+    description="Deployment, PostgreSQL, backup, audit, observability."
+    href="/operations/"
+  />
+</CardGrid>
 
-<CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
+## Common tasks
+
+<CardGrid>
+  <LinkCard
+    title="Ship your first agent"
+    description="From 'hello world' to production in a guide."
+    href="/guides/ship-your-first-agent/"
+  />
+  <LinkCard
+    title="Write a kave.yaml"
+    description="Configure agents, credentials, and policies."
+    href="/guides/write-a-kave-yaml/"
+  />
+  <LinkCard
+    title="Self-host Kave"
+    description="Deploy on your own infrastructure."
+    href="/guides/self-host-kave/"
+  />
 </CardGrid>

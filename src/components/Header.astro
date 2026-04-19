@@ -1,0 +1,43 @@
+---
+import Default from "@astrojs/starlight/components/Header.astro";
+---
+
+<Default {...Astro.props}>
+	<div slot="before-search" class="header-brands">
+		<a href="https://kave.io" class="brand-link" title="Website">
+			Website
+		</a>
+		<a href="https://app.kave.io" class="brand-link" title="Dashboard">
+			Dashboard
+		</a>
+	</div>
+</Default>
+
+<style>
+	.header-brands {
+		display: flex;
+		gap: 1rem;
+		align-items: center;
+	}
+
+	.brand-link {
+		padding: 0.5rem 1rem;
+		border-radius: 9999px;
+		border: 1px solid var(--sl-color-gray-5);
+		color: var(--sl-color-text);
+		text-decoration: none;
+		font-size: 0.9rem;
+		transition: all 0.2s ease-in-out;
+	}
+
+	.brand-link:hover {
+		border-color: var(--sl-color-text);
+		background-color: var(--sl-color-gray-6);
+	}
+
+	@media (max-width: 50rem) {
+		.header-brands {
+			display: none;
+		}
+	}
+</style>

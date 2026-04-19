@@ -1,0 +1,179 @@
+openapi: 3.1.0
+info:
+  title: Kave API
+  description: Local-first control plane for AI agents
+  version: 0.0.1
+  contact:
+    name: Kave Team
+    url: https://github.com/kave-io/kave
+
+servers:
+  - url: https://api.kave.io/v1
+    description: Production API
+  - url: http://localhost:7777/v1
+    description: Local development
+
+paths:
+  /agents:
+    get:
+      summary: List agents
+      description: Returns a paginated list of agents in the current project
+      operationId: listAgents
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of results (default 20)
+          schema:
+            type: integer
+            default: 20
+        - name: cursor
+          in: query
+          description: Pagination cursor
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  schema_version:
+                    type: integer
+                    example: 1
+                  kind:
+                    type: string
+                    example: AgentList
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Agent"
+                  page:
+                    $ref: "#/components/schemas/Pagination"
+
+  /runs:
+    post:
+      summary: Create and run an agent
+      description: Triggers an agent execution with the provided context
+      operationId: createRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                agent_id:
+                  type: string
+                  example: agn_01H...
+                input:
+                  type: object
+                  description: Agent input context
+              required:
+                - agent_id
+      responses:
+        "201":
+          description: Run created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  schema_version:
+                    type: integer
+                  kind:
+                    type: string
+                    example: Run
+                  data:
+                    $ref: "#/components/schemas/Run"
+
+  /runs/{id}:
+    get:
+      summary: Get run details
+      description: Retrieves detailed information about a specific run, including spans and traces
+      operationId: getRun
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Run ID (e.g., run_01H...)
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Run details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  schema_version:
+                    type: integer
+                  kind:
+                    type: string
+                    example: Run
+                  data:
+                    $ref: "#/components/schemas/Run"
+        "404":
+          description: Run not found
+
+components:
+  schemas:
+    Agent:
+      type: object
+      properties:
+        id:
+          type: string
+          example: agn_01H...
+        name:
+          type: string
+          example: prod-bot
+        description:
+          type: string
+        status:
+          type: string
+          enum:
+            - active
+            - disabled
+        created_at_ms:
+          type: integer
+          description: Milliseconds since epoch
+        updated_at_ms:
+          type: integer
+
+    Run:
+      type: object
+      properties:
+        id:
+          type: string
+          example: run_01H...
+        agent_id:
+          type: string
+        status:
+          type: string
+          enum:
+            - pending
+            - running
+            - completed
+            - failed
+        started_at_ms:
+          type: integer
+        ended_at_ms:
+          type: integer
+        duration_ms:
+          type: integer
+        output:
+          type: object
+
+    Pagination:
+      type: object
+      nullable: true
+      properties:
+        next_cursor:
+          type: string
+          nullable: true
+          description: Cursor for next page, null if at end
+        limit:
+          type: integer
+          description: Number of results per page

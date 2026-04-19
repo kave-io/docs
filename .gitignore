@@ -19,3 +19,21 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# Generated docs (regenerated in CI)
+src/content/docs/cli/reference/*.md
+!src/content/docs/cli/reference/.gitkeep
+src/content/docs/config/reference/*.md
+!src/content/docs/config/reference/.gitkeep
+src/content/docs/api/grpc/*.md
+!src/content/docs/api/grpc/.gitkeep
+src/content/docs/api/json-schemas/*.md
+!src/content/docs/api/json-schemas/.gitkeep
+
+# IDE files
+.vscode/
+.idea/
+
+# agents
+.codex
+.claude

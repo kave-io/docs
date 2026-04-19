@@ -1,0 +1,35 @@
+@layer base, starlight, theme, components, utilities;
+
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Dark mode colors — mapped from landing .dark (warm espresso + purple accent). */
+:root {
+	--sl-color-accent-low: #163628; /* teal-900: subtle accent bg */
+	--sl-color-accent: #44a87d; /* teal-500: primary accent */
+	--sl-color-accent-high: #bee9d6; /* teal-200: accent text on dark */
+	--sl-color-white: #e8e4df; /* page-text */
+	--sl-color-gray-1: #cdc8c2; /* between text and muted */
+	--sl-color-gray-2: #a89f94; /* ui-text-muted */
+	--sl-color-gray-3: #7a7068; /* ui-text-dimmed */
+	--sl-color-gray-4: #3d3830; /* between dimmed and surface */
+	--sl-color-gray-5: #231e18; /* ui-bg-accented */
+	--sl-color-gray-6: #131110; /* ui-bg */
+	--sl-color-black: #050403; /* page-bg */
+}
+/* Light mode colors — mapped from landing :root (warm stone + purple accent). */
+:root[data-theme="light"] {
+	--sl-color-accent-low: #dff6ec; /* teal-100: accent bg on light */
+	--sl-color-accent: #358864; /* teal-600: primary accent */
+	--sl-color-accent-high: #296a4e; /* teal-700: accent text on light */
+	--sl-color-white: #0f0d0a; /* page-text */
+	--sl-color-gray-1: #1c1914;
+	--sl-color-gray-2: #3d3830; /* ui-text-muted */
+	--sl-color-gray-3: #5c5549; /* ui-text-dimmed */
+	--sl-color-gray-4: #8a8078;
+	--sl-color-gray-5: #c4bfb8;
+	--sl-color-gray-6: #ece8e1; /* ui-bg-muted */
+	--sl-color-gray-7: #f8f5f0; /* ui-bg-elevated */
+	--sl-color-black: #f4f1eb; /* ui-bg */
+}

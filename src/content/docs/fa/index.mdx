@@ -1,0 +1,85 @@
+---
+title: مستندات Kave
+description: دستگاه کنترل محلی برای عوامل هوشمند — CLI، SDK ها، API و اسناد خود پذیری.
+template: splash
+hero:
+  tagline: دستگاه کنترل محلی برای عوامل هوشمند.
+  actions:
+    - text: شروع کنید
+      link: /fa/get-started/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/kave-io/kave
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, LinkButton } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <LinkCard
+    title="شروع کنید"
+    description="Kave را نصب کنید و در پنج دقیقه کاوش کنید."
+    href="/fa/get-started/"
+  />
+  <LinkCard
+    title="مفاهیم اساسی"
+    description="درک کنید Traces، Policies، Connectors و موارد دیگر."
+    href="/fa/concepts/"
+  />
+  <LinkCard
+    title="راهنماها و آموزش‌ها"
+    description="عوامل را راه‌اندازی کنید، احراز هویت بچرخانید و خود میزبانی کنید."
+    href="/fa/guides/"
+  />
+  <LinkCard
+    title="راهنمای CLI"
+    description="هر دستور، پرچم و کد خروج."
+    href="/fa/cli/"
+  />
+  <LinkCard
+    title="پیکربندی"
+    description="Schema Kave YAML، لایه‌بندی، بارگذاری داغ و اسرار."
+    href="/fa/config/"
+  />
+  <LinkCard
+    title="HTTP API"
+    description="مدیریت عامل، سیاست و اعتبار برنامه‌ریزی شده."
+    href="/fa/api/"
+  />
+  <LinkCard
+    title="SDK ها"
+    description="کتابخانه‌های کلاینت برای Go، TypeScript و Python."
+    href="/fa/sdks/"
+  />
+  <LinkCard
+    title="اتصالات"
+    description="LLM ها، چارچوب‌ها، پروتکل‌ها و ابزارها."
+    href="/fa/connectors/"
+  />
+  <LinkCard
+    title="عملیات و خود میزبانی"
+    description="استقرار، PostgreSQL، پشتیبان گیری، حسابرسی و مشاهده‌پذیری."
+    href="/fa/operations/"
+  />
+</CardGrid>
+
+## کارهای رایج
+
+<CardGrid>
+  <LinkCard
+    title="عامل اول خود را راه‌اندازی کنید"
+    description="از 'سلام جهان' تا تولید در یک راهنما."
+    href="/fa/guides/ship-your-first-agent/"
+  />
+  <LinkCard
+    title="نوشتن kave.yaml"
+    description="پیکربندی عوامل، اعتبارات و سیاست‌ها."
+    href="/fa/guides/write-a-kave-yaml/"
+  />
+  <LinkCard
+    title="خود میزبانی Kave"
+    description="روی زیرساخت خود استقرار دهید."
+    href="/fa/guides/self-host-kave/"
+  />
+</CardGrid>
