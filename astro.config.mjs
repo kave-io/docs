@@ -13,7 +13,8 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://docs.kave.io",
+	site: "https://kave-io.github.io/docs",
+	base: "/docs",
 	integrations: [
 		sitemap(),
 		starlight({
