@@ -4,32 +4,213 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
-/* Dark mode colors — mapped from landing .dark (warm espresso + purple accent). */
+/* ─────────────────────────────────────────────────────────────
+   Kave brand tokens — ported verbatim from /design/tokens.css.
+   These drive both Starlight's palette and our component CSS
+   (custom.css). Keep this file as the single source of truth.
+   ───────────────────────────────────────────────────────────── */
+
 :root {
-	--sl-color-accent-low: #163628; /* teal-900: subtle accent bg */
-	--sl-color-accent: #44a87d; /* teal-500: primary accent */
-	--sl-color-accent-high: #bee9d6; /* teal-200: accent text on dark */
-	--sl-color-white: #e8e4df; /* page-text */
-	--sl-color-gray-1: #cdc8c2; /* between text and muted */
-	--sl-color-gray-2: #a89f94; /* ui-text-muted */
-	--sl-color-gray-3: #7a7068; /* ui-text-dimmed */
-	--sl-color-gray-4: #3d3830; /* between dimmed and surface */
-	--sl-color-gray-5: #231e18; /* ui-bg-accented */
-	--sl-color-gray-6: #131110; /* ui-bg */
-	--sl-color-black: #050403; /* page-bg */
+	/* Brand palette */
+	--teal-50: #f3fcf8;
+	--teal-100: #dff6ec;
+	--teal-200: #bee9d6;
+	--teal-300: #88d3b3;
+	--teal-400: #62c198;
+	--teal-500: #44a87d;
+	--teal-600: #358864;
+	--teal-700: #296a4e;
+	--teal-800: #1e4d39;
+	--teal-900: #163628;
+	--teal-950: #0e2018;
+
+	--purple-50: #f4f2ff;
+	--purple-100: #e7e2fc;
+	--purple-200: #c8bcf4;
+	--purple-300: #9f8eeb;
+	--purple-400: #775fe0;
+	--purple-500: #6a4eda;
+	--purple-600: #492ac7;
+	--purple-700: #3a1daf;
+	--purple-800: #251565;
+	--purple-900: #190e43;
+	--purple-950: #10092a;
+
+	/* Light theme — warm stone */
+	--bg: #d9d5cc;
+	--bg-glow: rgba(106, 78, 218, 0.07);
+	--surface: #f4f1eb;
+	--surface-2: #ece8e1;
+	--surface-3: #f8f5f0;
+	--surface-strong: #fbf8f3;
+	--surface-sunken: #e2dfd6;
+	--border: rgba(20, 15, 8, 0.10);
+	--border-strong: rgba(20, 15, 8, 0.18);
+	--border-soft: rgba(20, 15, 8, 0.06);
+
+	--text: #0f0d0a;
+	--text-muted: #3d3830;
+	--text-dim: #5c5549;
+	--text-faint: #807868;
+
+	--accent: var(--teal-500);
+	--accent-hover: var(--teal-600);
+	--accent-fg: #ffffff;
+	--accent-tint: rgba(68, 168, 125, 0.10);
+	--accent-edge: rgba(53, 136, 100, 0.30);
+
+	--secondary: var(--purple-500);
+	--secondary-hover: var(--purple-600);
+	--secondary-tint: rgba(106, 78, 218, 0.09);
+	--secondary-edge: rgba(106, 78, 218, 0.28);
+
+	--success: #1f7a4d;
+	--success-tint: rgba(31, 122, 77, 0.10);
+	--warning: #a35a00;
+	--warning-tint: rgba(163, 90, 0, 0.10);
+	--danger: #b3261e;
+	--danger-tint: rgba(179, 38, 30, 0.10);
+	--info: var(--purple-600);
+	--info-tint: rgba(73, 42, 199, 0.10);
+
+	--radius-sm: 4px;
+	--radius: 6px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+	--radius-xl: 16px;
+
+	--shadow-sm: 0 1px 0 rgba(20, 15, 8, 0.04), 0 1px 2px rgba(20, 15, 8, 0.05);
+	--shadow: 0 1px 2px rgba(20, 15, 8, 0.05), 0 4px 12px rgba(20, 15, 8, 0.06);
+	--shadow-lg: 0 8px 24px rgba(20, 15, 8, 0.10), 0 2px 6px rgba(20, 15, 8, 0.06);
+
+	--font-sans: "Fira Sans", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	--font-mono: "Fira Code", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+	--header-h: 52px;
+	--sidebar-w: 288px;
+
+	/* ── Starlight color mapping (dark first; this is the default theme) ── */
+	--sl-color-accent-low: var(--teal-900);
+	--sl-color-accent: var(--teal-500);
+	--sl-color-accent-high: var(--teal-200);
+	--sl-color-white: #f0ece7;
+	--sl-color-gray-1: #c4bcae;
+	--sl-color-gray-2: #8f8880;
+	--sl-color-gray-3: #6a635a;
+	--sl-color-gray-4: #3d3830;
+	--sl-color-gray-5: #231e18;
+	--sl-color-gray-6: #131110;
+	--sl-color-black: #050403;
+
+	--sl-font: var(--font-sans);
+	--sl-font-mono: var(--font-mono);
+
+	/* slimmer top bar */
+	--sl-nav-height: var(--header-h);
+	--sl-content-width: 50rem;
+	--sl-sidebar-width: var(--sidebar-w);
 }
-/* Light mode colors — mapped from landing :root (warm stone + purple accent). */
+
+/* Light theme overrides — mirrors design/tokens.css [data-theme="light"]
+   inverted into our base (we declare dark-first above to match
+   Starlight's default of dark, but we'll redeclare brand vars too). */
+:root[data-theme="dark"] {
+	--bg: #050403;
+	--bg-glow: rgba(106, 78, 218, 0.10);
+	--surface: #131110;
+	--surface-2: #0d0b09;
+	--surface-3: #1b1714;
+	--surface-strong: #221d18;
+	--surface-sunken: #0a0807;
+	--border: rgba(255, 238, 210, 0.10);
+	--border-strong: rgba(255, 238, 210, 0.20);
+	--border-soft: rgba(255, 238, 210, 0.06);
+
+	--text: #f0ece7;
+	--text-muted: #c4bcae;
+	--text-dim: #8f8880;
+	--text-faint: #6a635a;
+
+	--accent: var(--teal-400);
+	--accent-hover: var(--teal-300);
+	--accent-fg: #0e2018;
+	--accent-tint: rgba(98, 193, 152, 0.14);
+	--accent-edge: rgba(98, 193, 152, 0.32);
+
+	--secondary: var(--purple-400);
+	--secondary-hover: var(--purple-300);
+	--secondary-tint: rgba(119, 95, 224, 0.16);
+	--secondary-edge: rgba(119, 95, 224, 0.34);
+
+	--success: var(--teal-400);
+	--success-tint: rgba(98, 193, 152, 0.14);
+	--warning: #f0a651;
+	--warning-tint: rgba(240, 166, 81, 0.12);
+	--danger: #e55b54;
+	--danger-tint: rgba(229, 91, 84, 0.12);
+	--info: var(--purple-400);
+	--info-tint: rgba(119, 95, 224, 0.12);
+
+	--sl-color-accent-low: var(--teal-900);
+	--sl-color-accent: var(--teal-400);
+	--sl-color-accent-high: var(--teal-200);
+	--sl-color-white: #f0ece7;
+	--sl-color-gray-1: #c4bcae;
+	--sl-color-gray-2: #8f8880;
+	--sl-color-gray-3: #6a635a;
+	--sl-color-gray-4: #3d3830;
+	--sl-color-gray-5: #231e18;
+	--sl-color-gray-6: #131110;
+	--sl-color-black: #050403;
+}
+
 :root[data-theme="light"] {
-	--sl-color-accent-low: #dff6ec; /* teal-100: accent bg on light */
-	--sl-color-accent: #358864; /* teal-600: primary accent */
-	--sl-color-accent-high: #296a4e; /* teal-700: accent text on light */
-	--sl-color-white: #0f0d0a; /* page-text */
+	--bg: #d9d5cc;
+	--bg-glow: rgba(106, 78, 218, 0.07);
+	--surface: #f4f1eb;
+	--surface-2: #ece8e1;
+	--surface-3: #f8f5f0;
+	--surface-strong: #fbf8f3;
+	--surface-sunken: #e2dfd6;
+	--border: rgba(20, 15, 8, 0.10);
+	--border-strong: rgba(20, 15, 8, 0.18);
+	--border-soft: rgba(20, 15, 8, 0.06);
+
+	--text: #0f0d0a;
+	--text-muted: #3d3830;
+	--text-dim: #5c5549;
+	--text-faint: #807868;
+
+	--accent: var(--teal-500);
+	--accent-hover: var(--teal-600);
+	--accent-fg: #ffffff;
+	--accent-tint: rgba(68, 168, 125, 0.10);
+	--accent-edge: rgba(53, 136, 100, 0.30);
+
+	--secondary: var(--purple-500);
+	--secondary-hover: var(--purple-600);
+	--secondary-tint: rgba(106, 78, 218, 0.09);
+	--secondary-edge: rgba(106, 78, 218, 0.28);
+
+	--success: #1f7a4d;
+	--success-tint: rgba(31, 122, 77, 0.10);
+	--warning: #a35a00;
+	--warning-tint: rgba(163, 90, 0, 0.10);
+	--danger: #b3261e;
+	--danger-tint: rgba(179, 38, 30, 0.10);
+	--info: var(--purple-600);
+	--info-tint: rgba(73, 42, 199, 0.10);
+
+	--sl-color-accent-low: var(--teal-100);
+	--sl-color-accent: var(--teal-600);
+	--sl-color-accent-high: var(--teal-700);
+	--sl-color-white: #0f0d0a;
 	--sl-color-gray-1: #1c1914;
-	--sl-color-gray-2: #3d3830; /* ui-text-muted */
-	--sl-color-gray-3: #5c5549; /* ui-text-dimmed */
+	--sl-color-gray-2: #3d3830;
+	--sl-color-gray-3: #5c5549;
 	--sl-color-gray-4: #8a8078;
 	--sl-color-gray-5: #c4bfb8;
-	--sl-color-gray-6: #ece8e1; /* ui-bg-muted */
-	--sl-color-gray-7: #f8f5f0; /* ui-bg-elevated */
-	--sl-color-black: #f4f1eb; /* ui-bg */
+	--sl-color-gray-6: #ece8e1;
+	--sl-color-gray-7: #f8f5f0;
+	--sl-color-black: #f4f1eb;
 }

@@ -1,0 +1,29 @@
+---
+title: Get started
+description: Install Kave and explore the core workflows in five minutes.
+sidebar:
+  label: Overview
+diataxis: tutorial
+---
+
+import SurfaceHero from "../../../components/docs/SurfaceHero.astro";
+import PageList from "../../../components/docs/PageList.astro";
+
+<SurfaceHero
+	icon="rocket"
+	title="Get started"
+	tagline="Install Kave and ship your first traced, policy-checked agent in five minutes."
+	kind="tutorial"
+	count={4}
+/>
+
+<div class="sec-h"><h3>Pages</h3><span class="count">4</span></div>
+
+<PageList
+	items={[
+		{ title: "Install Kave", href: "/get-started/01-install/", desc: "/get-started/01-install · 2 min", status: "stable" },
+		{ title: "Quickstart", href: "/get-started/02-quickstart/", desc: "/get-started/02-quickstart · 5 min", status: "coming-soon" },
+		{ title: "Claude Code in 5 minutes", href: "/get-started/03-claude-code-in-5-minutes/", desc: "/get-started/03-claude-code · 5 min", status: "coming-soon" },
+		{ title: "Your first policy", href: "/get-started/04-first-policy/", desc: "/get-started/04-first-policy · 4 min", status: "coming-soon" },
+	]}
+/>

@@ -1,0 +1,35 @@
+---
+title: Core concepts
+description: Understand the fundamental model of Kave.
+sidebar:
+  label: Overview
+diataxis: explanation
+---
+
+import SurfaceHero from "../../../components/docs/SurfaceHero.astro";
+import PageList from "../../../components/docs/PageList.astro";
+
+<SurfaceHero
+	icon="puzzle"
+	title="Core concepts"
+	tagline="The mental model: traces, policies, credentials, the pipeline, and why local-first matters."
+	kind="explanation"
+	count={10}
+/>
+
+<div class="sec-h"><h3>Pages</h3><span class="count">10</span></div>
+
+<PageList
+	items={[
+		{ title: "Overview", href: "/concepts/01-overview/", desc: "/concepts/01-overview", status: "stable" },
+		{ title: "The three auths", href: "/concepts/02-the-three-auths/", desc: "/concepts/02-the-three-auths", status: "stable" },
+		{ title: "Pipeline", href: "/concepts/03-pipeline/", desc: "/concepts/03-pipeline", status: "coming-soon" },
+		{ title: "Traces & spans", href: "/concepts/04-traces-and-spans/", desc: "/concepts/04-traces-and-spans", status: "stable" },
+		{ title: "Policies", href: "/concepts/05-policies/", desc: "/concepts/05-policies", status: "coming-soon" },
+		{ title: "Credentials", href: "/concepts/06-credentials/", desc: "/concepts/06-credentials", status: "stable" },
+		{ title: "Connectors", href: "/concepts/07-connectors/", desc: "/concepts/07-connectors", status: "stable" },
+		{ title: "Cost & budget", href: "/concepts/08-cost-and-budget/", desc: "/concepts/08-cost-and-budget", status: "stable" },
+		{ title: "Local-first", href: "/concepts/09-local-first/", desc: "/concepts/09-local-first", status: "stable" },
+		{ title: "Authentication", href: "/concepts/10-authentication/", desc: "/concepts/10-authentication", status: "stable" },
+	]}
+/>

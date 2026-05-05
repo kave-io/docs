@@ -1,19 +1,21 @@
 import { defineCollection, z } from "astro:content";
 import { docsLoader } from "@astrojs/starlight/loaders";
 import { docsSchema } from "@astrojs/starlight/schema";
+import { blogSchema } from "starlight-blog/schema";
 
 export const collections = {
 	docs: defineCollection({
 		loader: docsLoader(),
 		schema: docsSchema({
-			extend: z.object({
-				status: z
-					.enum(["stable", "beta", "experimental", "coming-soon"])
-					.optional(),
-				diataxis: z
-					.enum(["tutorial", "how-to", "reference", "explanation"])
-					.optional(),
-			}),
+			extend: (context) =>
+				blogSchema(context).extend({
+					status: z
+						.enum(["stable", "beta", "experimental", "coming-soon"])
+						.optional(),
+					diataxis: z
+						.enum(["tutorial", "how-to", "reference", "explanation"])
+						.optional(),
+				}),
 		}),
 	}),
 };

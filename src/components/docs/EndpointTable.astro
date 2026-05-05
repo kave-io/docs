@@ -1,0 +1,38 @@
+---
+import { u } from "../../lib/url";
+
+interface Endpoint {
+	method: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
+	path: string;
+	desc: string;
+	href?: string;
+}
+interface Props {
+	endpoints: Endpoint[];
+}
+const { endpoints } = Astro.props;
+
+// Group by /v1/<root>
+const groups: Record<string, Endpoint[]> = {};
+for (const e of endpoints) {
+	const root = e.path.split("/")[2] || "misc";
+	(groups[root] ||= []).push(e);
+}
+---
+
+<div class="ep-table not-content">
+	{
+		Object.entries(groups).map(([g, items]) => (
+			<>
+				<div class="ep-group-h">/v1/{g}</div>
+				{items.map((e) => (
+					<a class="ep-row" href={u(e.href ?? "/api/reference/")}>
+						<span class={`mpill ${e.method}`}>{e.method}</span>
+						<span class="epath">{e.path}</span>
+						<span class="edesc">{e.desc}</span>
+					</a>
+				))}
+			</>
+		))
+	}
+</div>

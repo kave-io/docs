@@ -1,0 +1,34 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+
+interface Props {
+	icon?: string;
+	title: string;
+	tagline?: string;
+	kind?: "tutorial" | "explanation" | "how-to" | "reference";
+	count?: number | string;
+}
+const { icon = "open-book", title, tagline, kind, count } = Astro.props;
+---
+
+<section class="surface-hero not-content">
+	<div class="row">
+		<div class="icon-big"><Icon name={icon as any} size="1.375rem" /></div>
+		<div style="flex:1">
+			<h1>{title}</h1>
+			{tagline && <p>{tagline}</p>}
+		</div>
+	</div>
+	{
+		(kind || count != null) && (
+			<div class="tagrow">
+				{kind && <span class={`status-pill ${kind === "tutorial" ? "stable" : kind === "reference" ? "beta" : kind === "how-to" ? "experimental" : "stable"}`}>{kind}</span>}
+				{count != null && (
+					<span class="status-pill" style="background:var(--surface-2);color:var(--text-dim);border:1px solid var(--border);">
+						{count} pages
+					</span>
+				)}
+			</div>
+		)
+	}
+</section>

@@ -1,0 +1,52 @@
+---
+title: CLI reference
+description: Command-line interface for Kave administration and operations.
+sidebar:
+  label: Overview
+diataxis: reference
+---
+
+import SurfaceHero from "../../../components/docs/SurfaceHero.astro";
+import PageList from "../../../components/docs/PageList.astro";
+import CommandGrid from "../../../components/docs/CommandGrid.astro";
+
+<SurfaceHero
+	icon="seti:powershell"
+	title="CLI reference"
+	tagline="Every kave subcommand, every flag, every exit code."
+	kind="reference"
+/>
+
+<div class="sec-h"><h3>Getting around</h3></div>
+
+<PageList
+	items={[
+		{ title: "Installation", href: "/cli/installation/", desc: "/cli/installation", status: "coming-soon" },
+		{ title: "Output formats", href: "/cli/output-formats/", desc: "/cli/output-formats", status: "stable" },
+		{ title: "Contexts & profiles", href: "/cli/contexts-and-profiles/", desc: "/cli/contexts-and-profiles", status: "stable" },
+		{ title: "Exit codes", href: "/cli/exit-codes/", desc: "/cli/exit-codes", status: "stable" },
+	]}
+/>
+
+<CommandGrid
+	groups={[
+		{ label: "admin", cmds: ["admin", "admin store"] },
+		{ label: "agent", cmds: ["agent", "agent create", "agent list", "agent get", "agent update", "agent delete", "agent export", "agent restore", "agent token"] },
+		{ label: "apply", cmds: ["apply"] },
+		{ label: "auth", cmds: ["auth", "auth login", "auth logout", "auth whoami", "auth token"] },
+		{ label: "budget", cmds: ["budget", "budget set", "budget get", "budget list", "budget report"] },
+		{ label: "completion", cmds: ["completion bash", "completion zsh", "completion fish", "completion powershell"] },
+		{ label: "config", cmds: ["config", "config init", "config view", "config edit", "config get", "config set", "config validate", "config diff", "config reload", "config path"] },
+		{ label: "connector", cmds: ["connector", "connector list", "connector get", "connector enable", "connector disable", "connector test"] },
+		{ label: "credential", cmds: ["credential", "credential create", "credential list", "credential get", "credential update", "credential rotate", "credential test", "credential revoke", "credential delete"] },
+		{ label: "ctx", cmds: ["ctx", "ctx list", "ctx use", "ctx current"] },
+		{ label: "events", cmds: ["events", "events list", "events tail"] },
+		{ label: "lifecycle", cmds: ["lifecycle init", "lifecycle start", "lifecycle stop", "lifecycle status", "lifecycle watch", "lifecycle logs", "lifecycle doctor"] },
+		{ label: "policy", cmds: ["policy", "policy create", "policy list", "policy get", "policy update", "policy validate", "policy test", "policy export", "policy delete"] },
+		{ label: "price", cmds: ["price", "price list", "price get", "price import", "price export", "price refresh", "price fx"] },
+		{ label: "rbac", cmds: ["rbac", "rbac role", "rbac grant", "rbac revoke", "rbac list"] },
+		{ label: "span", cmds: ["span", "span list", "span get", "span tail", "span export"] },
+		{ label: "trace", cmds: ["trace", "trace list", "trace get", "trace tail", "trace graph", "trace export"] },
+		{ label: "version", cmds: ["version"] },
+	]}
+/>

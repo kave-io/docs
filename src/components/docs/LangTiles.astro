@@ -1,0 +1,32 @@
+---
+import { u } from "../../lib/url";
+
+interface Lang {
+	code: "go" | "ts" | "py";
+	title: string;
+	pkg: string;
+	status: "stable" | "beta" | "experimental";
+	href: string;
+}
+interface Props {
+	langs: Lang[];
+}
+const { langs } = Astro.props;
+---
+
+<div class="lang-grid not-content">
+	{
+		langs.map((l) => (
+			<a class="lang-tile" href={u(l.href)}>
+				<div class={`lico ${l.code}`}>{l.code.toUpperCase()}</div>
+				<div class="body">
+					<div class="nm">
+						{l.title}
+						<span class={`status-pill ${l.status}`}>{l.status}</span>
+					</div>
+					<div class="ds">{l.pkg}</div>
+				</div>
+			</a>
+		))
+	}
+</div>

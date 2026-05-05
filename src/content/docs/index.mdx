@@ -1,85 +1,142 @@
 ---
-title: Kave documentation
+title: Everything Kave, in one place.
 description: Local-first control plane for AI agents — CLI, SDKs, API, and self-hosting docs.
 template: splash
 hero:
-  tagline: Local-first control plane for AI agents.
-  actions:
-    - text: Get started
-      link: /get-started/
-      icon: right-arrow
-    - text: GitHub
-      link: https://github.com/kave-io/kave
-      icon: external
-      variant: minimal
+  title: Everything Kave, in one place.
+  tagline: The local-first control plane for AI agents. Seven surfaces, one consistent model.
 ---
 
-import { Card, CardGrid, LinkCard, LinkButton } from "@astrojs/starlight/components";
+import SurfaceCard from "../../components/docs/SurfaceCard.astro";
+import PageList from "../../components/docs/PageList.astro";
+import { u } from "../../lib/url";
 
-<CardGrid>
-  <LinkCard
-    title="Get started"
-    description="Install Kave and explore in five minutes."
-    href="/get-started/"
-  />
-  <LinkCard
-    title="Core concepts"
-    description="Understand traces, policies, connectors, and more."
-    href="/concepts/"
-  />
-  <LinkCard
-    title="Guides & tutorials"
-    description="Ship agents, rotate credentials, debug policies, self-host."
-    href="/guides/"
-  />
-  <LinkCard
-    title="CLI reference"
-    description="Every command, flag, and exit code."
-    href="/cli/"
-  />
-  <LinkCard
-    title="Configuration"
-    description="Kave YAML schema, layering, hot-reload, secrets."
-    href="/config/"
-  />
-  <LinkCard
-    title="HTTP API"
-    description="Programmatic agent, policy, and credential management."
-    href="/api/"
-  />
-  <LinkCard
-    title="SDKs"
-    description="Client libraries for Go, TypeScript, and Python."
-    href="/sdks/"
-  />
-  <LinkCard
-    title="Connectors"
-    description="LLMs, frameworks, protocols, and tools."
-    href="/connectors/"
-  />
-  <LinkCard
-    title="Operations & self-hosting"
-    description="Deployment, PostgreSQL, backup, audit, observability."
-    href="/operations/"
-  />
-</CardGrid>
+<div class="surface-grid not-content">
+	<SurfaceCard
+		icon="rocket"
+		title="Get started"
+		href="/get-started/"
+		blurb="Install Kave and explore in five minutes — first agent, first trace, first policy."
+		links={[
+			{ label: "Quickstart", href: "/get-started/" },
+			{ label: "Install", href: "/get-started/01-install/" },
+			{ label: "Your first policy", href: "/get-started/04-first-policy/" },
+		]}
+	/>
+	<SurfaceCard
+		icon="puzzle"
+		title="Core concepts"
+		href="/concepts/"
+		blurb="Traces, policies, connectors, credentials, budgets — how Kave thinks."
+		links={[
+			{ label: "Overview", href: "/concepts/01-overview/" },
+			{ label: "Traces", href: "/concepts/04-traces-and-spans/" },
+			{ label: "Policies", href: "/concepts/05-policies/" },
+		]}
+	/>
+	<SurfaceCard
+		icon="open-book"
+		title="Guides & tutorials"
+		href="/guides/"
+		blurb="Ship agents, rotate credentials, debug policies, self-host — recipes for the real world."
+		links={[
+			{ label: "All guides", href: "/guides/" },
+			{ label: "Ship your first agent", href: "/guides/ship-your-first-agent/" },
+			{ label: "Write a kave.yaml", href: "/guides/write-a-kave-yaml/" },
+		]}
+	/>
+	<SurfaceCard
+		icon="seti:powershell"
+		title="CLI reference"
+		href="/cli/"
+		blurb="Every command, every flag, every exit code. Built for muscle memory."
+		links={[
+			{ label: "Overview", href: "/cli/" },
+			{ label: "kave agent", href: "/cli/reference/agent/" },
+			{ label: "kave trace", href: "/cli/reference/trace/" },
+		]}
+	/>
+	<SurfaceCard
+		icon="setting"
+		title="Configuration"
+		href="/config/"
+		blurb="Kave YAML schema, layering, hot-reload, secrets handling."
+		links={[
+			{ label: "Overview", href: "/config/" },
+			{ label: "Schema reference", href: "/config/reference/" },
+			{ label: "Secrets", href: "/config/secrets/" },
+		]}
+	/>
+	<SurfaceCard
+		icon="seti:json"
+		title="HTTP API"
+		href="/api/"
+		blurb="Programmatic agent, policy, and credential management. OpenAPI-backed."
+		links={[
+			{ label: "Overview", href: "/api/" },
+			{ label: "Reference", href: "/api/reference/" },
+			{ label: "gRPC", href: "/api/grpc/" },
+		]}
+	/>
+	<SurfaceCard
+		icon="seti:default"
+		title="SDKs"
+		href="/sdks/"
+		blurb="Client libraries for Go, TypeScript, and Python."
+		links={[
+			{ label: "All SDKs", href: "/sdks/" },
+			{ label: "Go", href: "/sdks/go/" },
+			{ label: "TypeScript", href: "/sdks/typescript/" },
+		]}
+	/>
+	<SurfaceCard
+		icon="external"
+		title="Connectors"
+		href="/connectors/"
+		blurb="LLMs, frameworks, protocols, and tools. Plug Kave into what you already use."
+		links={[
+			{ label: "Overview", href: "/connectors/" },
+			{ label: "LLMs", href: "/connectors/llm/openai/" },
+			{ label: "Frameworks", href: "/connectors/frameworks/claude-code/" },
+		]}
+	/>
+	<SurfaceCard
+		icon="warning"
+		title="Operations & self-hosting"
+		href="/operations/"
+		blurb="Deployment, PostgreSQL, backup, audit, observability."
+		links={[
+			{ label: "Overview", href: "/operations/" },
+			{ label: "Deployment", href: "/operations/deployment/" },
+			{ label: "Observability", href: "/operations/observability/" },
+		]}
+	/>
+</div>
 
-## Common tasks
+<div class="sec-h">
+	<h3>Most-asked tasks</h3>
+	<a class="more" href={u("/guides/")}>All guides →</a>
+</div>
 
-<CardGrid>
-  <LinkCard
-    title="Ship your first agent"
-    description="From 'hello world' to production in a guide."
-    href="/guides/ship-your-first-agent/"
-  />
-  <LinkCard
-    title="Write a kave.yaml"
-    description="Configure agents, credentials, and policies."
-    href="/guides/write-a-kave-yaml/"
-  />
-  <LinkCard
-    title="Self-host Kave"
-    description="Deploy on your own infrastructure."
-    href="/guides/self-host-kave/"
-  />
-</CardGrid>
+<PageList
+	items={[
+		{ title: "Ship your first agent", href: "/guides/ship-your-first-agent/", desc: "/guides/ship-your-first-agent" },
+		{ title: "Write a kave.yaml", href: "/guides/write-a-kave-yaml/", desc: "/guides/write-a-kave-yaml" },
+		{ title: "Self-host Kave", href: "/guides/self-host-kave/", desc: "/guides/self-host-kave" },
+		{ title: "Rotate a credential", href: "/guides/rotate-a-credential/", desc: "/guides/rotate-a-credential" },
+		{ title: "Debug a blocked action", href: "/guides/debug-a-blocked-action/", desc: "/guides/debug-a-blocked-action" },
+		{ title: "Set a monthly budget", href: "/guides/set-a-monthly-budget/", desc: "/guides/set-a-monthly-budget" },
+	]}
+/>
+
+<div class="sec-h">
+	<h3>What's new</h3>
+	<a class="more" href={u("/changelog/")}>Full changelog →</a>
+</div>
+
+<PageList
+	items={[
+		{ title: "v0.7.2 — Connectors expansion", href: "/changelog/", desc: "Anthropic, Vertex, OpenAI Realtime, plus Mastra and Vercel AI SDK adapters." },
+		{ title: "v0.7.0 — Policies v2", href: "/changelog/", desc: "Re-imagined policy DSL with rule introspection and dry-run." },
+	]}
+/>

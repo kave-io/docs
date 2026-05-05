@@ -7,7 +7,8 @@
 		"start": "astro dev --host 127.0.0.1",
 		"build": "astro build",
 		"preview": "astro preview",
-		"astro": "astro"
+		"astro": "astro",
+		"search:build": "astro build && rm -rf public/pagefind && cp -r dist/pagefind public/pagefind && echo 'pagefind index ready — restart dev server'"
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "^3.7.2",

@@ -1,0 +1,64 @@
+---
+title: HTTP API
+description: RESTful API for programmatic access to Kave.
+sidebar:
+  label: Overview
+diataxis: reference
+---
+
+import SurfaceHero from "../../../components/docs/SurfaceHero.astro";
+import PageList from "../../../components/docs/PageList.astro";
+import EndpointTable from "../../../components/docs/EndpointTable.astro";
+
+<SurfaceHero
+	icon="seti:json"
+	title="HTTP & gRPC API"
+	tagline="REST and gRPC endpoints. Generated from .proto files & JSON schemas."
+	kind="reference"
+/>
+
+<div class="sec-h"><h3>Conventions</h3></div>
+
+<PageList
+	items={[
+		{ title: "Authentication", href: "/api/auth/", desc: "/api/auth", status: "stable" },
+		{ title: "Errors", href: "/api/errors/", desc: "/api/errors", status: "stable" },
+		{ title: "Pagination", href: "/api/pagination/", desc: "/api/pagination", status: "stable" },
+		{ title: "API reference (OpenAPI)", href: "/api/reference/", desc: "Generated from openapi.yaml", status: "stable" },
+	]}
+/>
+
+<div class="sec-h"><h3>Endpoints</h3><span class="count">19 routes</span></div>
+
+<EndpointTable
+	endpoints={[
+		{ method: "POST", path: "/v1/agents", desc: "Create agent", href: "/api/reference/" },
+		{ method: "GET", path: "/v1/agents", desc: "List agents", href: "/api/reference/" },
+		{ method: "GET", path: "/v1/agents/{id}", desc: "Get agent", href: "/api/reference/" },
+		{ method: "PATCH", path: "/v1/agents/{id}", desc: "Update agent", href: "/api/reference/" },
+		{ method: "DELETE", path: "/v1/agents/{id}", desc: "Delete agent", href: "/api/reference/" },
+		{ method: "POST", path: "/v1/agents/{id}/tokens", desc: "Issue agent token", href: "/api/reference/" },
+		{ method: "POST", path: "/v1/policies", desc: "Create policy", href: "/api/reference/" },
+		{ method: "POST", path: "/v1/policies/{id}/test", desc: "Dry-run a policy", href: "/api/reference/" },
+		{ method: "GET", path: "/v1/traces", desc: "List traces", href: "/api/reference/" },
+		{ method: "GET", path: "/v1/traces/{id}", desc: "Get trace", href: "/api/reference/" },
+		{ method: "GET", path: "/v1/traces/{id}/spans", desc: "List spans for trace", href: "/api/reference/" },
+		{ method: "GET", path: "/v1/traces/tail", desc: "SSE stream of new traces", href: "/api/reference/" },
+		{ method: "POST", path: "/v1/credentials", desc: "Create credential", href: "/api/reference/" },
+		{ method: "POST", path: "/v1/credentials/{id}/rotate", desc: "Rotate credential", href: "/api/reference/" },
+		{ method: "POST", path: "/v1/budgets", desc: "Set budget", href: "/api/reference/" },
+		{ method: "GET", path: "/v1/budgets/report", desc: "Budget report", href: "/api/reference/" },
+		{ method: "GET", path: "/v1/connectors", desc: "List connectors", href: "/api/reference/" },
+		{ method: "POST", path: "/v1/connectors/{name}/test", desc: "Test connector", href: "/api/reference/" },
+		{ method: "GET", path: "/v1/events", desc: "Control-plane events", href: "/api/reference/" },
+	]}
+/>
+
+<div class="sec-h"><h3>Subsurfaces</h3></div>
+
+<PageList
+	items={[
+		{ title: "gRPC services", href: "/api/grpc/", desc: "Generated from .proto definitions", status: "stable" },
+		{ title: "JSON schemas", href: "/api/json-schemas/", desc: "Resource shapes for CLI, API, SDK", status: "stable" },
+	]}
+/>

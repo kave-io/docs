@@ -1,0 +1,72 @@
+---
+title: SDKs
+description: Client libraries for Go, TypeScript, and Python.
+sidebar:
+  label: Overview
+diataxis: reference
+---
+
+import SurfaceHero from "../../../components/docs/SurfaceHero.astro";
+import LangTiles from "../../../components/docs/LangTiles.astro";
+import { Tabs, TabItem, Code } from "@astrojs/starlight/components";
+
+export const helloGo = `package main
+
+import "github.com/kave-io/kave-go"
+
+func main() {
+    c, _ := kave.New(kave.WithAddr("127.0.0.1:18080"))
+    a, _ := c.Agents.Create(ctx, &kave.Agent{
+        Name: "hello", Policy: "strict",
+    })
+    println(a.Token)
+}`;
+
+export const helloTs = `import { Kave } from "@kave-io/sdk";
+
+const k = new Kave({ addr: "127.0.0.1:18080" });
+const agent = await k.agents.create({
+  name: "hello",
+  policy: "strict",
+});
+console.log(agent.token);`;
+
+export const helloPy = `from kave import Kave
+
+k = Kave(addr="127.0.0.1:18080")
+agent = k.agents.create(name="hello", policy="strict")
+print(agent.token)`;
+
+<SurfaceHero
+	icon="seti:default"
+	title="SDKs"
+	tagline="Native client libraries with typed APIs and streaming."
+	kind="reference"
+	count={3}
+/>
+
+<div class="sec-h"><h3>Languages</h3></div>
+
+<LangTiles
+	langs={[
+		{ code: "go", title: "Go", pkg: "github.com/kave-io/kave-go", status: "stable", href: "/sdks/go/" },
+		{ code: "ts", title: "TypeScript", pkg: "@kave-io/sdk", status: "beta", href: "/sdks/typescript/" },
+		{ code: "py", title: "Python", pkg: "kave-sdk", status: "beta", href: "/sdks/python/" },
+	]}
+/>
+
+<div class="sec-h"><h3>Install</h3></div>
+
+<Tabs syncKey="sdk">
+	<TabItem label="Go"><Code code="go get github.com/kave-io/kave-go@latest" lang="bash" /></TabItem>
+	<TabItem label="TypeScript"><Code code="npm install @kave-io/sdk" lang="bash" /></TabItem>
+	<TabItem label="Python"><Code code="pip install kave-sdk" lang="bash" /></TabItem>
+</Tabs>
+
+<div class="sec-h"><h3>Hello, agent</h3></div>
+
+<Tabs syncKey="sdk">
+	<TabItem label="Go"><Code code={helloGo} lang="go" /></TabItem>
+	<TabItem label="TypeScript"><Code code={helloTs} lang="ts" /></TabItem>
+	<TabItem label="Python"><Code code={helloPy} lang="python" /></TabItem>
+</Tabs>

@@ -1,0 +1,40 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import { u } from "../../lib/url";
+
+interface Item {
+	title: string;
+	href: string;
+	desc?: string;
+	status?: "stable" | "beta" | "experimental" | "coming-soon";
+	popular?: boolean;
+}
+interface Props {
+	items: Item[];
+}
+const { items } = Astro.props;
+---
+
+<div class="link-list not-content">
+	{
+		items.map((it) => (
+			<a href={u(it.href)}>
+				<Icon name="document" size="0.875rem" />
+				<div>
+					<div class="ttl">{it.title}</div>
+					{it.desc && <div class="desc">{it.desc}</div>}
+				</div>
+				{it.status && (
+					<span class="meta" style="margin-inline-start:auto;">
+						<span class={`status-pill ${it.status}`}>{it.status}</span>
+					</span>
+				)}
+				{it.popular && !it.status && (
+					<span class="meta" style="margin-inline-start:auto;">
+						<span class="status-pill stable">popular</span>
+					</span>
+				)}
+			</a>
+		))
+	}
+</div>

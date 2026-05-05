@@ -1,0 +1,46 @@
+---
+interface Row {
+	key: string;
+	type: string;
+	required?: boolean;
+	default?: string;
+	desc: string;
+}
+interface Props {
+	rows: Row[];
+}
+const { rows } = Astro.props;
+---
+
+<table class="schema-tbl not-content">
+	<thead>
+		<tr>
+			<th style="width:140px;">Key</th>
+			<th style="width:90px;">Type</th>
+			<th style="width:80px;">Req</th>
+			<th style="width:120px;">Default</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		{
+			rows.map((r) => (
+				<tr>
+					<td class="k">{r.key}</td>
+					<td class="t">{r.type}</td>
+					<td class="r">
+						{r.required ? (
+							<span style="color:var(--danger);">required</span>
+						) : (
+							"optional"
+						)}
+					</td>
+					<td class="d" style="font-family:var(--font-mono);font-size:11.5px;">
+						{r.default ?? "—"}
+					</td>
+					<td class="d">{r.desc}</td>
+				</tr>
+			))
+		}
+	</tbody>
+</table>

@@ -27,6 +27,25 @@ export default defineConfig({
 			description: "Local-first control plane for AI agents.",
 			head: [
 				{
+					tag: "link",
+					attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" },
+				},
+				{
+					tag: "link",
+					attrs: {
+						rel: "preconnect",
+						href: "https://fonts.gstatic.com",
+						crossorigin: "",
+					},
+				},
+				{
+					tag: "link",
+					attrs: {
+						rel: "stylesheet",
+						href: "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@300;400;500;600;700&display=swap",
+					},
+				},
+				{
 					tag: "meta",
 					attrs: { property: "og:image", content: "/og-default.png" },
 				},
@@ -67,6 +86,7 @@ export default defineConfig({
 			customCss: ["./src/styles/custom.css", "./src/styles/global.css"],
 			components: {
 				Header: "./src/components/Header.astro",
+				Hero: "./src/components/Hero.astro",
 			},
 			expressiveCode: {
 				plugins: [pluginLineNumbers(), pluginCollapsibleSections()],
@@ -107,26 +127,27 @@ export default defineConfig({
 					label: "Connectors",
 					collapsed: true,
 					items: [
-						{
-							label: "Overview",
-							autogenerate: { directory: "connectors", maxDepth: 1 },
-						},
+						{ label: "Overview", link: "/connectors/" },
 						{
 							label: "LLMs",
+							collapsed: true,
 							autogenerate: { directory: "connectors/llm" },
 						},
 						{
 							label: "Frameworks",
+							collapsed: true,
 							autogenerate: { directory: "connectors/frameworks" },
-							badge: { text: "Beta", variant: "caution" },
-							// Authors can add badge to individual pages via frontmatter:
-							// sidebar: { badge: { text: 'New', variant: 'tip' } }
 						},
 						{
 							label: "Protocols",
+							collapsed: true,
 							autogenerate: { directory: "connectors/protocols" },
 						},
-						{ label: "Tools", autogenerate: { directory: "connectors/tools" } },
+						{
+							label: "Tools",
+							collapsed: true,
+							autogenerate: { directory: "connectors/tools" },
+						},
 					],
 				},
 				{
@@ -151,6 +172,7 @@ export default defineConfig({
 				// }),
 				starlightBlog({
 					title: "Changelog",
+					prefix: "changelog",
 					authors: {
 						ali: {
 							name: "Ali Julaee Rad",

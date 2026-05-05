@@ -1,0 +1,82 @@
+---
+title: Configuration
+description: Kave configuration files, layering, and schema reference.
+sidebar:
+  label: Overview
+diataxis: reference
+---
+
+import SurfaceHero from "../../../components/docs/SurfaceHero.astro";
+import PageList from "../../../components/docs/PageList.astro";
+import SchemaTable from "../../../components/docs/SchemaTable.astro";
+import { Code } from "@astrojs/starlight/components";
+
+export const minimalYaml = `version: "1"
+context: default
+
+daemon:
+  addr: 127.0.0.1:18080
+
+storage:
+  driver: sqlite
+  path: ~/.kave/kave.db
+
+agents:
+  - name: prod-bot
+    policy: strict
+    credential: oai-primary
+    monthly_budget: "50 USD"
+
+policies:
+  - name: strict
+    auth:    { require_token: true }
+    cost:    { per_run_max: "0.50 USD" }
+    trace:   { sample: 1.0 }
+    block:   [ "shell.exec", "fs.write:/etc/**" ]
+
+credentials:
+  - name: oai-primary
+    type: bearer
+    secret_ref: "env:OPENAI_API_KEY"`;
+
+<SurfaceHero
+	icon="setting"
+	title="Configuration"
+	tagline="kave.yaml schema, layering, env vars, secrets, hot reload."
+	kind="reference"
+	count={5}
+/>
+
+<div class="sec-h"><h3>Topics</h3></div>
+
+<PageList
+	items={[
+		{ title: "Config layering", href: "/config/layering/", desc: "/config/layering", status: "stable" },
+		{ title: "Environment variables", href: "/config/env-variables/", desc: "/config/env-variables", status: "stable" },
+		{ title: "Secrets", href: "/config/secrets/", desc: "/config/secrets", status: "stable" },
+		{ title: "Hot reload", href: "/config/hot-reload/", desc: "/config/hot-reload", status: "stable" },
+		{ title: "Schema reference", href: "/config/reference/", desc: "/config/reference", status: "stable" },
+	]}
+/>
+
+<div class="sec-h"><h3>kave.yaml schema</h3><span class="count">11 top-level keys</span></div>
+
+<SchemaTable
+	rows={[
+		{ key: "version", type: "string", required: true, default: '"1"', desc: 'Schema version. Pinned to "1".' },
+		{ key: "context", type: "string", default: '"default"', desc: "Named context this file targets." },
+		{ key: "daemon", type: "object", desc: "Daemon address, port, TLS settings." },
+		{ key: "storage", type: "object", default: "sqlite", desc: "sqlite | postgres backend selection." },
+		{ key: "agents", type: "list", default: "[]", desc: "Agent definitions: name, policy, credential, budget." },
+		{ key: "policies", type: "list", default: "[]", desc: "Policy definitions and rule layers." },
+		{ key: "credentials", type: "list", default: "[]", desc: "Outbound credential bindings." },
+		{ key: "connectors", type: "list", default: "[]", desc: "Enabled connectors and their config." },
+		{ key: "budgets", type: "list", default: "[]", desc: "Spend caps with currency and window." },
+		{ key: "rbac", type: "object", desc: "Roles and grants." },
+		{ key: "telemetry", type: "object", default: "local", desc: "OTEL exporter, sampling, service name." },
+	]}
+/>
+
+<div class="sec-h"><h3>A minimal kave.yaml</h3></div>
+
+<Code code={minimalYaml} lang="yaml" title="kave.yaml" />

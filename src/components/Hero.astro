@@ -1,0 +1,54 @@
+---
+import Default from "@astrojs/starlight/components/Hero.astro";
+import { Icon } from "@astrojs/starlight/components";
+import { u } from "../lib/url";
+
+// Only render the custom hero on the splash home page (slug ''), where the
+// frontmatter `hero:` block is set. Everywhere else (incl. the 404 page),
+// fall through to Starlight's default Hero so prop shape stays compatible.
+const slug = (Astro.locals as any)?.starlightRoute?.id ?? "";
+const isHome = slug === "" || slug === "index" || slug === "index.mdx";
+---
+
+{
+	isHome ? (
+		<section class="kave-hero not-content">
+			<h1>Everything Kave, in one place.</h1>
+			<p>
+				The local-first control plane for AI agents. Seven surfaces, one
+				consistent model.
+			</p>
+
+			<button
+				type="button"
+				class="search-shell"
+				onclick="document.querySelector('site-search button')?.click()"
+				aria-label="Open search"
+			>
+				<Icon name="magnifier" size="1rem" color="var(--text-dim)" />
+				<span class="placeholder">
+					Search docs, commands, schemas, endpoints…
+				</span>
+				<span class="kbd">⌘K</span>
+			</button>
+
+			<div class="quick-row">
+				<a class="qchip" href={u("/get-started/")}>kave init</a>
+				<a class="qchip" href={u("/cli/")}>CLI reference</a>
+				<a class="qchip" href={u("/api/")}>HTTP API</a>
+				<a class="qchip" href={u("/connectors/")}>Connectors</a>
+				<a class="qchip" href={u("/guides/")}>Write a kave.yaml</a>
+				<a class="qchip" href={u("/operations/")}>Self-host</a>
+			</div>
+		</section>
+	) : (
+		<Default {...Astro.props} />
+	)
+}
+
+<style>
+	.kave-hero .search-shell {
+		font: inherit;
+		cursor: pointer;
+	}
+</style>

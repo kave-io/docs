@@ -1,0 +1,31 @@
+---
+title: Operations & self-hosting
+description: Deployment, scaling, and operational guidance.
+sidebar:
+  label: Overview
+diataxis: how-to
+---
+
+import SurfaceHero from "../../../components/docs/SurfaceHero.astro";
+import PageList from "../../../components/docs/PageList.astro";
+
+<SurfaceHero
+	icon="warning"
+	title="Operations & self-hosting"
+	tagline="Deploy, scale, secure, and observe Kave in production."
+	kind="how-to"
+	count={6}
+/>
+
+<div class="sec-h"><h3>Pages</h3><span class="count">6</span></div>
+
+<PageList
+	items={[
+		{ title: "Deployment", href: "/operations/deployment/", desc: "/operations/deployment", status: "stable" },
+		{ title: "PostgreSQL backend", href: "/operations/postgres-backend/", desc: "/operations/postgres-backend", status: "stable" },
+		{ title: "Backup & restore", href: "/operations/backup-and-restore/", desc: "/operations/backup-and-restore", status: "stable" },
+		{ title: "Audit & compliance", href: "/operations/audit-compliance/", desc: "/operations/audit-compliance", status: "stable" },
+		{ title: "Observability", href: "/operations/observability/", desc: "/operations/observability", status: "stable" },
+		{ title: "Security hardening", href: "/operations/security-hardening/", desc: "/operations/security-hardening", status: "stable" },
+	]}
+/>

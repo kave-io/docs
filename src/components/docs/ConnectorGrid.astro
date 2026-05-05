@@ -1,0 +1,29 @@
+---
+import { u } from "../../lib/url";
+
+interface Item {
+	id: string;
+	label: string;
+	status: "stable" | "beta" | "experimental" | "coming-soon";
+	href: string;
+}
+interface Props {
+	items: Item[];
+}
+const { items } = Astro.props;
+---
+
+<div class="conn-grid not-content">
+	{
+		items.map((it) => (
+			<a class="conn-tile" href={u(it.href)}>
+				<div class="ic">{it.label.slice(0, 2).toUpperCase()}</div>
+				<div class="body">
+					<div class="name">{it.label}</div>
+					<div class="sub">{it.id}</div>
+				</div>
+				<span class={`status-pill ${it.status}`}>{it.status}</span>
+			</a>
+		))
+	}
+</div>

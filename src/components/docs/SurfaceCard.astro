@@ -1,0 +1,61 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import { u } from "../../lib/url";
+
+interface Link {
+	label: string;
+	href: string;
+}
+interface Props {
+	icon?: string;
+	title: string;
+	href: string;
+	blurb: string;
+	links?: Link[];
+}
+const { icon = "open-book", title, href, blurb, links = [] } = Astro.props;
+const target = u(href);
+---
+
+<div class="surface-card">
+	<div class="top">
+		<div class="icon-tile"><Icon name={icon as any} size="1rem" /></div>
+		<h2><a class="card-title" href={target}>{title}</a></h2>
+	</div>
+	<p class="blurb">{blurb}</p>
+	{
+		links.length > 0 && (
+			<div class="links">
+				{links.map((l) => (
+					<a href={u(l.href)}>→ {l.label}</a>
+				))}
+			</div>
+		)
+	}
+</div>
+
+<style>
+	.surface-card {
+		position: relative;
+	}
+	.surface-card h2 {
+		margin: 0 !important;
+	}
+	.surface-card .card-title {
+		color: var(--text);
+		text-decoration: none;
+		border: 0 !important;
+	}
+	/* Stretch the title link over the whole card surface */
+	.surface-card .card-title::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+	/* Inner links sit above the stretched title link */
+	.surface-card .links a {
+		position: relative;
+		z-index: 1;
+	}
+</style>

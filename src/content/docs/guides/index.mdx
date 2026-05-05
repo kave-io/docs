@@ -1,0 +1,40 @@
+---
+title: Guides & tutorials
+description: How-to guides for common Kave workflows.
+sidebar:
+  label: Overview
+diataxis: how-to
+---
+
+import SurfaceHero from "../../../components/docs/SurfaceHero.astro";
+import PageList from "../../../components/docs/PageList.astro";
+
+<SurfaceHero
+	icon="open-book"
+	title="Guides & tutorials"
+	tagline="Task-focused recipes for the things people ask for most."
+	kind="how-to"
+/>
+
+<div class="sec-h"><h3>Most-asked</h3></div>
+
+<PageList
+	items={[
+		{ title: "Ship your first agent", href: "/guides/ship-your-first-agent/", desc: "/guides/ship-your-first-agent", popular: true },
+		{ title: "Write a kave.yaml", href: "/guides/write-a-kave-yaml/", desc: "/guides/write-a-kave-yaml", popular: true },
+		{ title: "Debug a blocked action", href: "/guides/debug-a-blocked-action/", desc: "/guides/debug-a-blocked-action", popular: true },
+	]}
+/>
+
+<div class="sec-h"><h3>All guides</h3><span class="count">9</span></div>
+
+<PageList
+	items={[
+		{ title: "Authoring code blocks", href: "/guides/authoring-code-blocks/", desc: "/guides/authoring-code-blocks" },
+		{ title: "Rotate a credential", href: "/guides/rotate-a-credential/", desc: "/guides/rotate-a-credential" },
+		{ title: "Set a monthly budget", href: "/guides/set-a-monthly-budget/", desc: "/guides/set-a-monthly-budget" },
+		{ title: "Migrate SQLite → Postgres", href: "/guides/migrate-from-sqlite-to-postgres/", desc: "/guides/migrate-from-sqlite-to-postgres" },
+		{ title: "Export traces to OpenTelemetry", href: "/guides/export-traces-to-otel/", desc: "/guides/export-traces-to-otel" },
+		{ title: "Self-host Kave", href: "/guides/self-host-kave/", desc: "/guides/self-host-kave" },
+	]}
+/>

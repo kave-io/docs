@@ -1,0 +1,66 @@
+---
+title: Connectors
+description: Catalog of LLM, framework, protocol, and tool integrations.
+sidebar:
+  label: Overview
+diataxis: reference
+---
+
+import SurfaceHero from "../../../components/docs/SurfaceHero.astro";
+import ConnectorGrid from "../../../components/docs/ConnectorGrid.astro";
+
+<SurfaceHero
+	icon="external"
+	title="Connectors"
+	tagline="LLMs, frameworks, protocols, and tool integrations."
+	kind="reference"
+/>
+
+<div class="sec-h"><h3>LLMs</h3><span class="count">5</span></div>
+
+<ConnectorGrid
+	items={[
+		{ id: "connectors/llm/openai", label: "OpenAI", status: "stable", href: "/connectors/llm/openai/" },
+		{ id: "connectors/llm/anthropic", label: "Anthropic", status: "stable", href: "/connectors/llm/anthropic/" },
+		{ id: "connectors/llm/gemini", label: "Gemini", status: "beta", href: "/connectors/llm/gemini/" },
+		{ id: "connectors/llm/groq", label: "Groq", status: "beta", href: "/connectors/llm/groq/" },
+		{ id: "connectors/llm/ollama", label: "Ollama", status: "stable", href: "/connectors/llm/ollama/" },
+	]}
+/>
+
+<div class="sec-h"><h3>Frameworks</h3><span class="count">6</span></div>
+
+<ConnectorGrid
+	items={[
+		{ id: "connectors/frameworks/claude-code", label: "Claude Code", status: "stable", href: "/connectors/frameworks/claude-code/" },
+		{ id: "connectors/frameworks/langchain", label: "LangChain", status: "stable", href: "/connectors/frameworks/langchain/" },
+		{ id: "connectors/frameworks/openai-agents", label: "OpenAI Agents", status: "beta", href: "/connectors/frameworks/openai-agents/" },
+		{ id: "connectors/frameworks/autogen", label: "AutoGen", status: "beta", href: "/connectors/frameworks/autogen/" },
+		{ id: "connectors/frameworks/crewai", label: "CrewAI", status: "beta", href: "/connectors/frameworks/crewai/" },
+		{ id: "connectors/frameworks/openclaw", label: "OpenClaw", status: "experimental", href: "/connectors/frameworks/openclaw/" },
+	]}
+/>
+
+<div class="sec-h"><h3>Protocols</h3><span class="count">3</span></div>
+
+<ConnectorGrid
+	items={[
+		{ id: "connectors/protocols/mcp", label: "MCP", status: "stable", href: "/connectors/protocols/mcp/" },
+		{ id: "connectors/protocols/a2a", label: "A2A", status: "beta", href: "/connectors/protocols/a2a/" },
+		{ id: "connectors/protocols/otel", label: "OpenTelemetry", status: "stable", href: "/connectors/protocols/otel/" },
+	]}
+/>
+
+<div class="sec-h"><h3>Tools</h3><span class="count">7</span></div>
+
+<ConnectorGrid
+	items={[
+		{ id: "connectors/tools/github", label: "GitHub", status: "stable", href: "/connectors/tools/github/" },
+		{ id: "connectors/tools/gmail", label: "Gmail", status: "beta", href: "/connectors/tools/gmail/" },
+		{ id: "connectors/tools/slack", label: "Slack", status: "stable", href: "/connectors/tools/slack/" },
+		{ id: "connectors/tools/postgres", label: "PostgreSQL", status: "stable", href: "/connectors/tools/postgres/" },
+		{ id: "connectors/tools/s3", label: "S3", status: "stable", href: "/connectors/tools/s3/" },
+		{ id: "connectors/tools/stripe", label: "Stripe", status: "beta", href: "/connectors/tools/stripe/" },
+		{ id: "connectors/tools/zarinpal", label: "Zarinpal", status: "beta", href: "/connectors/tools/zarinpal/" },
+	]}
+/>

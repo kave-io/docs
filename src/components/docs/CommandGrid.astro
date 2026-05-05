@@ -1,0 +1,46 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import { u } from "../../lib/url";
+
+interface Group {
+	label: string;
+	cmds: string[];
+	hrefBase?: string;
+}
+interface Props {
+	groups: Group[];
+}
+const { groups } = Astro.props;
+const total = groups.reduce((a, g) => a + g.cmds.length, 0);
+---
+
+<div class="sec-h">
+	<h3>Command tree</h3>
+	<span class="count">{total} commands · {groups.length} groups</span>
+</div>
+
+{
+	groups.map((g) => (
+		<div class="cmd-group not-content">
+			<div class="cg-h">
+				<span class="name">kave {g.label}</span>
+				<span class="count">
+					{g.cmds.length} cmd{g.cmds.length === 1 ? "" : "s"}
+				</span>
+			</div>
+			<div class="cmd-grid">
+				{g.cmds.map((c) => {
+					const slug = c.replaceAll(" ", "-");
+					const href = (g.hrefBase ?? "/cli/reference/") + slug + "/";
+					return (
+						<a class="cmd-cell" href={u(href)}>
+							<Icon name="seti:powershell" size="0.75rem" color="var(--text-faint)" />
+							<span>{c}</span>
+							<Icon name="right-arrow" size="0.7rem" class="arr" />
+						</a>
+					);
+				})}
+			</div>
+		</div>
+	))
+}
